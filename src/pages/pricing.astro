@@ -1,22 +1,67 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { PricingPageContent } from '../components/pricing/PricingPageContent';
-import { pricingMetadata } from '../data/pricing';
+import { pageSEO } from '../config/site';
+import { siteContent } from '../data/wanforge';
 
-/**
- * Pricing Page
- *
- * Comprehensive pricing page featuring:
- * - Billing period toggle (Monthly/Annual)
- * - Comparison grid of all pricing tiers
- * - Money-back guarantee trust signal
- * - Detailed feature comparison table
- * - Pricing-specific FAQs
- * - Enterprise contact section
- */
-const { title, description } = pricingMetadata;
+const seo = pageSEO.pricing;
+const c = siteContent.id;
+
+const models = [
+  {
+    name: 'Proyek Baru',
+    desc: 'Pembangunan sistem dari tahap analisis arsitektur hingga deployment produksi.',
+    points: ['Analisis kebutuhan & arsitektur', 'Pengembangan dan pengujian', 'Deployment produksi & serah terima'],
+    featured: true,
+  },
+  {
+    name: 'Audit & Perbaikan',
+    desc: 'Pemeriksaan dan perbaikan sistem yang sudah berjalan agar kembali andal.',
+    points: ['Audit infrastruktur & keamanan', 'Perbaikan temuan prioritas', 'Rekomendasi tindak lanjut'],
+    featured: false,
+  },
+  {
+    name: 'Pemeliharaan Operasional',
+    desc: 'Perjanjian pemeliharaan jangka panjang (SLA) untuk sistem produksi Anda.',
+    points: ['Pemantauan dan penanganan insiden', 'Pembaruan dan penambalan berkala', 'Dukungan operasional berkelanjutan'],
+    featured: false,
+  },
+];
 ---
 
-<Layout title={title} description={description}>
-  <PricingPageContent client:load />
+<Layout title={seo.title} description={seo.description}>
+  <section class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-primary-400 font-semibold tracking-widest text-sm uppercase mb-4">Kerja Sama</p>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-text-primary max-w-3xl mx-auto">
+        Model kerja sama yang <span class="text-primary-400">menyesuaikan kebutuhan</span>
+      </h1>
+      <p class="mt-6 text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed">
+        Setiap sistem punya skala dan batasan berbeda. Biaya ditentukan setelah kebutuhan
+        dipetakan — tanpa paket kaku, tanpa biaya tersembunyi.
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-20 lg:pb-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-3 gap-6">
+      {models.map((m) => (
+        <article class={`rounded-3xl border p-8 bg-bg-secondary ${m.featured ? 'border-primary-500' : 'border-border-default'}`}>
+          <h2 class="text-xl font-semibold text-text-primary mb-2">{m.name}</h2>
+          <p class="text-text-secondary text-sm leading-relaxed mb-6">{m.desc}</p>
+          <ul class="space-y-3 mb-8">
+            {m.points.map((p) => (
+              <li class="flex gap-3 text-text-secondary text-sm">
+                <span class="text-primary-400 font-bold" aria-hidden="true">✓</span>
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+          <a href={c.primaryCta.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 text-white font-semibold px-6 py-3 hover:opacity-90 transition-opacity">
+            Diskusikan Kebutuhan
+          </a>
+        </article>
+      ))}
+    </div>
+    <p class="text-center text-text-tertiary text-sm mt-10 px-4">{c.contact}</p>
+  </section>
 </Layout>

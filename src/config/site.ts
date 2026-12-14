@@ -166,21 +166,14 @@ export interface FeatureFlagsConfig {
  */
 export const company: CompanyConfig = {
   name: 'WANFORGE',
-  tagline: 'Build faster with intelligent automation',
+  tagline: 'Engineering & Product Studio',
   shortDescription:
-    'ModernSaaS helps teams streamline workflows, automate repetitive tasks, and ship products faster with AI-powered tools.',
-  fullDescription: `ModernSaaS is a comprehensive platform designed to help modern teams build, deploy, and scale 
-    their products with unprecedented speed. Our intelligent automation tools eliminate repetitive tasks, 
-    allowing your team to focus on what matters most: creating exceptional products and experiences.
-    
-    Founded in 2023, we've helped over 5,000 companies transform their workflows and reduce 
-    time-to-market by an average of 40%. From startups to enterprise organizations, ModernSaaS 
-    provides the tools and infrastructure needed to compete in today's fast-paced digital landscape.`,
+    'WANFORGE merancang produk web, aplikasi, infrastruktur, otomasi, dan sistem terintegrasi untuk kebutuhan operasional yang nyata.',
+  fullDescription:
+    'WANFORGE adalah studio rekayasa dan produk yang berfokus pada sistem web operasional (portal resmi perusahaan, SIMRS klinis, ERP koperasi), deployment server Linux & DevOps, serta ekosistem AI tools berupa MCP server dan alur kerja otomatis. Dari kebutuhan operasional hingga sistem yang dapat dijalankan tim.',
   foundedYear: 2023,
-  mission:
-    'Empower teams to build exceptional products by eliminating friction and automating the mundane.',
-  vision:
-    'A world where every team has access to intelligent tools that amplify their creativity and productivity.',
+  mission: 'Dari kebutuhan operasional hingga sistem yang dapat dijalankan tim.',
+  vision: 'Sistem digital yang siap bekerja untuk kebutuhan operasional yang nyata.',
 } as const;
 
 /**
@@ -188,13 +181,13 @@ export const company: CompanyConfig = {
  * Update with your actual social media profiles
  */
 export const social: SocialLinksConfig = {
-  twitter: 'modernsaas',
-  twitterUrl: 'https://twitter.com/modernsaas',
+  twitter: '',
+  twitterUrl: '',
   github: 'wanforge',
   githubUrl: 'https://github.com/wanforge',
-  linkedinUrl: 'https://linkedin.com/company/modernsaas',
-  discordUrl: 'https://discord.gg/modernsaas',
-  youtubeUrl: 'https://youtube.com/@modernsaas',
+  linkedinUrl: '',
+  discordUrl: '',
+  youtubeUrl: '',
 } as const;
 
 /**
@@ -202,31 +195,31 @@ export const social: SocialLinksConfig = {
  * Update with your actual contact details
  */
 export const contact: ContactConfig = {
-  email: 'hello@modernsaas.dev',
-  salesEmail: 'sales@modernsaas.dev',
-  supportEmail: 'support@modernsaas.dev',
-  phone: '+1 (555) 123-4567',
+  email: '',
+  salesEmail: '',
+  supportEmail: '',
+  phone: '+62 816-658-056',
   address: {
-    street: '123 Innovation Drive, Suite 400',
-    city: 'San Francisco',
-    state: 'CA',
-    zip: '94105',
-    country: 'USA',
+    street: '',
+    city: 'Trenggalek',
+    state: 'Jawa Timur',
+    zip: '',
+    country: 'Indonesia',
   },
-  businessHours: 'Monday - Friday: 9:00 AM - 6:00 PM PST',
-  liveChatHours: '24/7 for Pro and Enterprise plans',
+  businessHours: 'Hubungi via WhatsApp untuk respons tercepat',
+  liveChatHours: 'WhatsApp: +62 816-658-056',
 } as const;
 
 /**
  * Footer content configuration
  */
 export const footer: FooterConfig = {
-  newsletterHeadline: 'Stay ahead of the curve',
+  newsletterHeadline: 'Tetap terhubung dengan WANFORGE',
   newsletterDescription:
-    'Get the latest updates on product features, industry insights, and automation tips delivered to your inbox.',
-  newsletterPrivacy: 'We respect your privacy. Unsubscribe at any time.',
-  copyright: '© {year} ModernSaaS Inc. All rights reserved.',
-  registrationNumber: 'Registered in Delaware, USA',
+    'Diskusikan kebutuhan sistem Anda langsung dengan tim WANFORGE melalui WhatsApp.',
+  newsletterPrivacy: 'Data Anda kami jaga kerahasiaannya.',
+  copyright: '© {year} WANFORGE. Seluruh hak cipta dilindungi.',
+  registrationNumber: 'Trenggalek, Jawa Timur, Indonesia',
   statusPageUrl: '/status/',
   attributionText: 'Template created by MasuRii',
   attributionUrl: 'https://github.com/MasuRii',
@@ -237,12 +230,12 @@ export const footer: FooterConfig = {
  * These values are used when page-specific metadata is not provided
  */
 export const seo: SEOConfig = {
-  titleTemplate: '{title} | ModernSaaS',
-  titleSuffix: ' | ModernSaaS',
+  titleTemplate: '{title} | WANFORGE',
+  titleSuffix: ' | WANFORGE',
   defaultDescription: `${company.name} - ${company.tagline}. ${company.shortDescription}`,
   defaultOgImage: '/images/og-default.jpg',
   twitterCardType: 'summary_large_image',
-  twitterSite: '@modernsaas',
+  twitterSite: '',
   themeColor: '#1d4ed8',
   defaultKeywords: [
     'SaaS',
@@ -381,22 +374,24 @@ export const pageSEO = {
     description: `${company.tagline}. ${company.shortDescription}`,
   },
   features: {
-    title: 'Features',
+    title: 'Layanan & Kapabilitas',
     description:
-      'Discover powerful automation tools, AI-powered workflows, and integrations that help your team ship faster.',
+      'Web & aplikasi, cloud & DevOps, AI & otomasi, serta IoT & security — dari kebutuhan operasional hingga sistem yang dapat dijalankan tim.',
   },
   pricing: {
-    title: 'Pricing',
+    title: 'Model Kerja Sama',
     description:
-      'Simple, transparent pricing. Start free and scale as you grow. Enterprise plans available for larger teams.',
+      'Proyek baru, audit & perbaikan sistem berjalan, atau pemeliharaan operasional jangka panjang — disesuaikan dengan kebutuhan Anda.',
   },
   about: {
-    title: 'About',
-    description: `Learn about ${company.name}'s mission, values, and the team behind the platform.`,
+    title: 'Tentang WANFORGE',
+    description:
+      'Studio rekayasa dan produk: sistem web operasional, SIMRS klinis, ERP koperasi, DevOps, dan ekosistem AI tools.',
   },
   contact: {
-    title: 'Contact',
-    description: `Get in touch with the ${company.name} team. We're here to help with any questions.`,
+    title: 'Kontak',
+    description:
+      'Kirim tujuan proyek, batasan, dan perkiraan jadwal. Kami balas dengan langkah teknis yang jelas.',
   },
   support: {
     title: 'Support',

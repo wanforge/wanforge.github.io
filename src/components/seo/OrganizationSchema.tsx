@@ -18,7 +18,7 @@ export const OrganizationSchema: React.FC = () => {
     '@context': 'https://schema.org' as const,
     '@type': 'Organization' as const,
     name: company.name,
-    alternateName: 'ModernSaaS Inc.',
+    alternateName: 'WANFORGE — Engineering & Product Studio',
     description: company.shortDescription,
     url: siteUrl,
     logo: {

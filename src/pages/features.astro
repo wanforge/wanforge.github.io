@@ -1,39 +1,62 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { pageSEO } from '../config/site';
-import { ROUTES } from '../config/paths';
-import {
-  FeaturesHero,
-  FeatureDetail,
-  UseCases,
-  FeatureComparison,
-  DemoVideo,
-  FinalCTA,
-} from '../components/sections';
+import { siteContent } from '../data/wanforge';
 
 const seo = pageSEO.features;
+const c = siteContent.id;
+
+const details = [
+  {
+    title: 'Web & Aplikasi',
+    points: ['Portal resmi perusahaan & institusi', 'SIMRS klinis dan ERP koperasi', 'Dashboard operasional yang mudah dipakai'],
+  },
+  {
+    title: 'Cloud & DevOps',
+    points: ['Deployment server Linux yang dapat diulang', 'Server terkelola dan alur rilis yang rapi', 'Pemantauan dan pemeliharaan operasional'],
+  },
+  {
+    title: 'AI & Otomasi',
+    points: ['MCP server dan AI tooling khusus', 'Integrasi API antar sistem', 'Workflow otomatis untuk mengurangi kerja berulang'],
+  },
+  {
+    title: 'IoT & Security',
+    points: ['Integrasi perangkat dan telemetry', 'Asesmen keamanan yang berizin', 'Prinsip least-privilege dan data terenkripsi'],
+  },
+];
 ---
 
 <Layout title={seo.title} description={seo.description}>
-  {/* 1. Features Hero Section */}
-  <FeaturesHero client:load />
+  <section class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-primary-400 font-semibold tracking-widest text-sm uppercase mb-4">Layanan</p>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-text-primary max-w-3xl">
+        Kapabilitas untuk <span class="text-primary-400">kebutuhan operasional nyata</span>
+      </h1>
+      <p class="mt-6 text-lg text-text-secondary max-w-2xl leading-relaxed">{c.capabilities}</p>
+    </div>
+  </section>
 
-  {/* 2. Detailed Feature Sections (Alternating) */}
-  <FeatureDetail client:load />
-
-  {/* 3. Use Cases Section */}
-  <UseCases client:load />
-
-  {/* 4. Feature Comparison Section */}
-  <FeatureComparison client:load />
-
-  {/* 5. Demo Video Section */}
-  <DemoVideo client:load />
-
-  {/* 6. Final CTA Section (linking to pricing as per requirements) */}
-  <FinalCTA
-    client:load
-    primaryButton={{ text: 'View Pricing', href: ROUTES.PRICING }}
-    secondaryButton={{ text: 'Contact Sales', href: ROUTES.CONTACT }}
-  />
+  <section class="pb-20 lg:pb-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 gap-6">
+      {details.map((d) => (
+        <article class="rounded-2xl border border-border-default bg-bg-secondary p-8">
+          <h2 class="text-xl font-semibold text-text-primary mb-4">{d.title}</h2>
+          <ul class="space-y-3">
+            {d.points.map((p) => (
+              <li class="flex gap-3 text-text-secondary">
+                <span class="text-primary-400 font-bold" aria-hidden="true">✓</span>
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 text-center">
+      <a href={c.primaryCta.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 text-white font-semibold px-7 py-3.5 hover:opacity-90 transition-opacity">
+        {c.primaryCta.label}
+      </a>
+    </div>
+  </section>
 </Layout>
