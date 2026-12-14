@@ -16,44 +16,44 @@
    1. PRIMITIVE TOKENS - Color Palette
    ------------------------------------------ */
 :root {
-  /* Primary - Trust Blue (10-step scale) */
-  --primitive-color-primary-50: #eff6ff;
-  --primitive-color-primary-100: #dbeafe;
-  --primitive-color-primary-200: #bfdbfe;
-  --primitive-color-primary-300: #93c5fd;
-  --primitive-color-primary-400: #60a5fa;
-  --primitive-color-primary-500: #3b82f6;
-  --primitive-color-primary-600: #1d4ed8;
-  --primitive-color-primary-700: #1e40af;
-  --primitive-color-primary-800: #1e3a8a;
-  --primitive-color-primary-900: #172554;
-  --primitive-color-primary-950: #081131;
+  /* Primary - Cyan (tema gelap sian) */
+  --primitive-color-primary-50: #ecfeff;
+  --primitive-color-primary-100: #cffafe;
+  --primitive-color-primary-200: #a5f3fc;
+  --primitive-color-primary-300: #67e8f9;
+  --primitive-color-primary-400: #22d3ee;
+  --primitive-color-primary-500: #06b6d4;
+  --primitive-color-primary-600: #0891b2;
+  --primitive-color-primary-700: #0e7490;
+  --primitive-color-primary-800: #155e75;
+  --primitive-color-primary-900: #164e63;
+  --primitive-color-primary-950: #083344;
 
-  /* Secondary - Innovation Purple (10-step scale) */
-  --primitive-color-secondary-50: #faf5ff;
-  --primitive-color-secondary-100: #f3e8ff;
-  --primitive-color-secondary-200: #e9d5ff;
-  --primitive-color-secondary-300: #d8b4fe;
-  --primitive-color-secondary-400: #c084fc;
-  --primitive-color-secondary-500: #a855f7;
-  --primitive-color-secondary-600: #9333ea;
-  --primitive-color-secondary-700: #7c3aed;
-  --primitive-color-secondary-800: #6b21a8;
-  --primitive-color-secondary-900: #581c87;
-  --primitive-color-secondary-950: #3b0764;
+  /* Secondary - Sky */
+  --primitive-color-secondary-50: #f0f9ff;
+  --primitive-color-secondary-100: #e0f2fe;
+  --primitive-color-secondary-200: #bae6fd;
+  --primitive-color-secondary-300: #7dd3fc;
+  --primitive-color-secondary-400: #38bdf8;
+  --primitive-color-secondary-500: #0ea5e9;
+  --primitive-color-secondary-600: #0284c7;
+  --primitive-color-secondary-700: #0369a1;
+  --primitive-color-secondary-800: #075985;
+  --primitive-color-secondary-900: #0c4a6e;
+  --primitive-color-secondary-950: #082f49;
 
-  /* Accent - Energy Coral/Orange (10-step scale) */
-  --primitive-color-accent-50: #fff7ed;
-  --primitive-color-accent-100: #ffedd5;
-  --primitive-color-accent-200: #fed7aa;
-  --primitive-color-accent-300: #fdba74;
-  --primitive-color-accent-400: #fb923c;
-  --primitive-color-accent-500: #f97316;
-  --primitive-color-accent-600: #ea580c;
-  --primitive-color-accent-700: #c2410c;
-  --primitive-color-accent-800: #9a3412;
-  --primitive-color-accent-900: #7c2d12;
-  --primitive-color-accent-950: #431407;
+  /* Accent - Teal */
+  --primitive-color-accent-50: #f0fdfa;
+  --primitive-color-accent-100: #ccfbf1;
+  --primitive-color-accent-200: #99f6e4;
+  --primitive-color-accent-300: #5eead4;
+  --primitive-color-accent-400: #2dd4bf;
+  --primitive-color-accent-500: #14b8a6;
+  --primitive-color-accent-600: #0d9488;
+  --primitive-color-accent-700: #0f766e;
+  --primitive-color-accent-800: #115e59;
+  --primitive-color-accent-900: #134e4a;
+  --primitive-color-accent-950: #042f2e;
 
   /* Neutral Gray Scale (10-step scale) */
   --primitive-color-gray-50: #f9fafb;
@@ -171,26 +171,26 @@
    ------------------------------------------ */
 .dark {
   /* Background Colors */
-  --token-bg-primary: var(--primitive-color-gray-950);
-  --token-bg-secondary: var(--primitive-color-gray-900);
-  --token-bg-tertiary: var(--primitive-color-gray-800);
-  --token-bg-elevated: var(--primitive-color-gray-800);
+  --token-bg-primary: #0a0e13;
+  --token-bg-secondary: #0d1219;
+  --token-bg-tertiary: #151c26;
+  --token-bg-elevated: #11161d;
   --token-bg-overlay: rgba(0, 0, 0, 0.75);
   --token-bg-inverse: var(--primitive-color-gray-100);
 
   /* Text Colors */
-  --token-text-primary: var(--primitive-color-gray-50);
+  --token-text-primary: #e8eef4;
   --token-text-secondary: var(--primitive-color-gray-200);
   --token-text-tertiary: var(--primitive-color-gray-300);
-  --token-text-muted: var(--primitive-color-gray-400);
+  --token-text-muted: #93a4b5;
   --token-text-inverse: var(--primitive-color-gray-900);
   --token-text-link: var(--primitive-color-primary-400);
   --token-text-link-hover: var(--primitive-color-primary-300);
 
   /* Border Colors */
-  --token-border-default: var(--primitive-color-gray-700);
+  --token-border-default: #1e2631;
   --token-border-strong: var(--primitive-color-gray-600);
-  --token-border-subtle: var(--primitive-color-gray-800);
+  --token-border-subtle: #161e28;
   --token-border-inverse: var(--primitive-color-gray-300);
 
   /* Focus States */

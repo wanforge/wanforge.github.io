@@ -706,3 +706,9 @@ section > div > div {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Tema gelap sian: judul memakai Outfit */
+h1, h2, h3, h4 {
+  font-family: 'Outfit', var(--font-family-sans);
+  letter-spacing: -0.01em;
+}

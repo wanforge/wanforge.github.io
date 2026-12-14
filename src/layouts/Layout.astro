@@ -81,14 +81,14 @@ const finalCrumbs = crumbs || defaultCrumbs;
     <meta name="generator" content={Astro.generator} />
 
     <!-- Theme Color for Mobile Browsers -->
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0a0e13" />
+    
 
     <!-- Google Fonts Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -125,7 +125,7 @@ const finalCrumbs = crumbs || defaultCrumbs;
     <BreadcrumbSchema crumbs={finalCrumbs} />
 
     <!-- Theme script to prevent flash of wrong theme -->
-    <script is:inline set:html={getThemeScript('system')} />
+    <script is:inline set:html={getThemeScript('dark')} />
 
     <!-- Theme persistence during Astro View Transitions -->
     <script>
@@ -133,7 +133,7 @@ const finalCrumbs = crumbs || defaultCrumbs;
       document.addEventListener('astro:after-swap', () => {
         try {
           const stored = localStorage.getItem('theme');
-          let theme = 'light';
+          let theme = 'dark';
 
           if (stored === 'light' || stored === 'dark') {
             theme = stored;
@@ -218,7 +218,7 @@ const finalCrumbs = crumbs || defaultCrumbs;
       Skip to content
     </a>
 
-    {headerVariant === 'default' && <ClientHeader client:load transition:persist locale={locale} />}
+    {headerVariant === 'default' && <ClientHeader client:load transition:persist locale={locale} defaultTheme="dark" />}
     {headerVariant === 'minimal' && <ClientMinimalHeader client:load transition:persist />}
 
     <main
