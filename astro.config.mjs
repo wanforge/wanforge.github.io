@@ -15,7 +15,7 @@ export default defineConfig({
       },
     }),
   ],
-  site: process.env.SITE_URL || 'https://wanforge.asia',
+  site: process.env.SITE_URL || 'https://wanforge.github.io',
   base: '/',
   output: 'static',
   trailingSlash: 'always',
