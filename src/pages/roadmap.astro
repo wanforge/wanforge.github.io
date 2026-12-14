@@ -1,24 +1,13 @@
----
-import Layout from '../layouts/Layout.astro';
-import { pageSEO, company } from '../config/site';
-import { RoadmapHero, RoadmapTimeline, FAQSection, FinalCTA } from '../components/sections';
-import { roadmapData, roadmapMetadata } from '../data/roadmap';
-import { roadmapFAQs } from '../data/faq';
-
-const seo = pageSEO.roadmap;
----
-
-<Layout title={`${seo.title} | ${company.name}`} description={seo.description}>
-  <RoadmapHero client:load title={roadmapMetadata.title} subheading={roadmapMetadata.subheading} />
-
-  <RoadmapTimeline quarters={roadmapData} client:load />
-
-  <FAQSection
-    heading="Roadmap FAQ"
-    subheading="Common questions about our product direction and planning process."
-    faqs={roadmapFAQs}
-    client:load
-  />
-
-  <FinalCTA client:load />
-</Layout>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0; url=/" />
+    <link rel="canonical" href="https://wanforge.github.io/" />
+    <meta name="robots" content="noindex" />
+    <title>WANFORGE</title>
+  </head>
+  <body>
+    <p>Halaman dipindahkan ke <a href="/">beranda WANFORGE</a>.</p>
+  </body>
+</html>

@@ -1,17 +1,13 @@
----
-import Layout from '../layouts/Layout.astro';
-import { pageSEO } from '../config/site';
-import { ChangelogHero, ChangelogFeed } from '../components/sections';
-import { changelogEntries, changelogMetadata } from '../data/changelog';
-
-const seo = pageSEO.changelog;
----
-
-<Layout title={seo.title} description={seo.description}>
-  <ChangelogHero
-    client:load
-    title={changelogMetadata.title}
-    description={changelogMetadata.subheading}
-  />
-  <ChangelogFeed client:load entries={changelogEntries} />
-</Layout>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0; url=/" />
+    <link rel="canonical" href="https://wanforge.github.io/" />
+    <meta name="robots" content="noindex" />
+    <title>WANFORGE</title>
+  </head>
+  <body>
+    <p>Halaman dipindahkan ke <a href="/">beranda WANFORGE</a>.</p>
+  </body>
+</html>

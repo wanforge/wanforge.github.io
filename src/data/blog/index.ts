@@ -18,15 +18,15 @@ import { post8 } from './posts/post-8';
 import type { BlogPost } from './types';
 
 /** Blog posts */
-export const blogPosts: BlogPost[] = [post1, post2, post3, post4, post5, post6, post7, post8];
+export const blogPosts: BlogPost[] = [];
 
 /** Featured blog post (hero section) */
 export const featuredBlogPost = blogPosts[0]!;
 
 /** Blog page metadata */
 export const blogMetadata = {
-  title: 'Blog | ModernSaaS',
-  description: 'Insights, tutorials, and updates from the ModernSaaS team.',
+  title: 'Blog | WANFORGE',
+  description: 'Catatan rekayasa dan pembaruan dari tim WANFORGE.',
   keywords: ['blog', 'SaaS', 'productivity', 'engineering', 'tutorials'],
 } as const;
 

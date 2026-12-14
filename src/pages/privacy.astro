@@ -1,16 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { pageSEO, company } from '../config/site';
-import { LegalHero, LegalContent, FinalCTA } from '../components/sections';
-import { privacyData } from '../data/legal';
-
-const seo = pageSEO.privacy;
 ---
 
-<Layout title={`${seo.title} | ${company.name}`} description={seo.description}>
-  <LegalHero title={privacyData.title} lastUpdated={privacyData.lastUpdated} />
-
-  <LegalContent sections={privacyData.sections} />
-
-  <FinalCTA client:load />
+<Layout title="Kebijakan Privasi" description="Bagaimana WANFORGE mengumpulkan, menggunakan, dan melindungi data Anda.">
+  <section class="py-20 lg:py-28">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-primary-400 font-semibold tracking-widest text-sm uppercase mb-4">Legal</p>
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-text-primary">Kebijakan Privasi</h1>
+      <h2 class="text-2xl font-bold tracking-tight text-text-primary mt-12 mb-3">Data yang Kami Kumpulkan</h2>
+      <p class="text-text-secondary leading-relaxed">Kami hanya menerima data yang Anda kirimkan sendiri saat menghubungi kami, misalnya nama, nomor WhatsApp, dan rincian kebutuhan proyek. Situs ini tidak meminta Anda membuat akun.</p>
+      <h2 class="text-2xl font-bold tracking-tight text-text-primary mt-12 mb-3">Penggunaan Data</h2>
+      <p class="text-text-secondary leading-relaxed">Data digunakan semata-mata untuk membalas pesan Anda, menyusun penawaran, dan menjalankan kerja sama yang disepakati. Kami tidak menjual data Anda kepada pihak mana pun.</p>
+      <h2 class="text-2xl font-bold tracking-tight text-text-primary mt-12 mb-3">Keamanan</h2>
+      <p class="text-text-secondary leading-relaxed">Sistem yang kami bangun dan kelola menerapkan prinsip least-privilege, perlindungan data terenkripsi, dan validasi input yang ketat. Akses terhadap data klien dibatasi hanya untuk keperluan pekerjaan.</p>
+      <h2 class="text-2xl font-bold tracking-tight text-text-primary mt-12 mb-3">Hak Anda</h2>
+      <p class="text-text-secondary leading-relaxed">Anda dapat meminta akses, koreksi, atau penghapusan data pribadi Anda kapan saja melalui WhatsApp +62 816-658-056.</p>
+      <p class="text-text-tertiary text-sm mt-14">Pertanyaan lebih lanjut: WhatsApp +62 816-658-056 · WANFORGE, Trenggalek, Jawa Timur, Indonesia.</p>
+    </div>
+  </section>
 </Layout>

@@ -1,27 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { pageSEO } from '../config/site';
-import {
-  SupportHero,
-  SupportCategories,
-  SupportArticles,
-  SupportCTA,
-  FAQSection,
-} from '../components/sections';
-import { supportFAQs } from '../data/faq';
-
-const seo = pageSEO.support;
 ---
 
-<Layout title={seo.title} description={seo.description}>
-  <SupportHero client:load />
-  <SupportCategories client:load />
-  <SupportArticles client:load />
-  <FAQSection
-    client:load
-    heading="Frequently Asked Support Questions"
-    subheading="Common technical and account questions to help you get unstuck."
-    faqs={supportFAQs}
-  />
-  <SupportCTA client:load />
+<Layout title="Bantuan" description="Jalur bantuan dan dukungan operasional WANFORGE.">
+  <section class="py-20 lg:py-28">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-primary-400 font-semibold tracking-widest text-sm uppercase mb-4">Dukungan</p>
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-text-primary">Bantuan & Dukungan</h1>
+      <h2 class="text-2xl font-bold tracking-tight text-text-primary mt-12 mb-3">Hubungi Kami</h2>
+      <p class="text-text-secondary leading-relaxed">Jalur tercepat adalah WhatsApp +62 816-658-056. Sampaikan kendala atau kebutuhan Anda beserta konteksnya — sistem apa, sejak kapan, dan dampaknya — agar kami dapat merespons dengan langkah teknis yang jelas.</p>
+      <h2 class="text-2xl font-bold tracking-tight text-text-primary mt-12 mb-3">Klien Pemeliharaan (SLA)</h2>
+      <p class="text-text-secondary leading-relaxed">Klien dengan perjanjian pemeliharaan operasional mendapatkan pemantauan, penanganan insiden, serta pembaruan dan penambalan berkala sesuai ketentuan SLA masing-masing.</p>
+      <h2 class="text-2xl font-bold tracking-tight text-text-primary mt-12 mb-3">Sumber Terbuka</h2>
+      <p class="text-text-secondary leading-relaxed">Sebagian pekerjaan kami tersedia di GitHub github.com/wanforge. Untuk pertanyaan seputar proyek terbuka, silakan gunakan issue tracker pada repositori terkait.</p>
+      <p class="text-text-tertiary text-sm mt-14">Pertanyaan lebih lanjut: WhatsApp +62 816-658-056 · WANFORGE, Trenggalek, Jawa Timur, Indonesia.</p>
+    </div>
+  </section>
 </Layout>
