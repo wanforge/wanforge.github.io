@@ -2,86 +2,197 @@
 import Layout from '../layouts/Layout.astro';
 import { siteContent, wanforgeFaqs } from '../data/wanforge';
 
-const c = siteContent.id;
-const faqs = wanforgeFaqs.id;
-const icons = [
-  '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
-  '<path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.7 1.4A4 4 0 0 0 7 19z"/>',
-  '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
-  '<path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/>',
+const c = siteContent.en;
+const faqs = wanforgeFaqs.en;
+
+const services = [
+  { title: 'Web & Applications', desc: 'Web platforms, operational dashboards, and applications people can use.', icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>' },
+  { title: 'Cloud & DevOps', desc: 'Repeatable deployment, managed servers, and disciplined release workflows.', icon: '<path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.7 1.4A4 4 0 0 0 7 19z"/>' },
+  { title: 'AI & Automation', desc: 'AI systems, MCP tooling, API integrations, and workflows that remove repetitive work.', icon: '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>' },
+  { title: 'IoT & Security', desc: 'Device integration, telemetry, and authorized security assessments.', icon: '<path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/>' },
+  { title: 'Security & Privacy', desc: 'Least-privilege access, encrypted data, and strict input validation by design.', icon: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>' },
+  { title: 'Operational Maintenance', desc: 'Monitoring, incident handling, and regular updates under a clear SLA.', icon: '<path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/>' },
 ];
+
 const models = [
-  { name: 'Proyek Baru', desc: 'Dari analisis arsitektur hingga deployment produksi.' },
-  { name: 'Audit & Perbaikan', desc: 'Pemeriksaan dan perbaikan sistem yang sudah berjalan.' },
-  { name: 'Pemeliharaan Operasional', desc: 'Perjanjian pemeliharaan jangka panjang (SLA) untuk sistem produksi.' },
+  { name: 'New Project', desc: 'From architectural discovery to production deployment.', featured: true },
+  { name: 'Audit & Remediation', desc: 'Assessment and repair of systems already running.', featured: false },
+  { name: 'Operational Maintenance', desc: 'Long-term maintenance agreement (SLA) for production systems.', featured: false },
 ];
+
+const beds = [
+  { name: 'Class 1', total: '42 beds', avail: '9 available' },
+  { name: 'Class 2', total: '68 beds', avail: '14 available' },
+  { name: 'Class 3', total: '120 beds', avail: '27 available' },
+  { name: 'ICU', total: '16 beds', avail: '3 available' },
+  { name: 'Isolation', total: '28 beds', avail: '7 available' },
+];
+
+const bars = [38, 52, 44, 66, 58, 78, 70, 92, 84, 100];
 ---
 
-<Layout title="Engineering & Product Studio" description={c.hero.description} locale="id">
-  <section class="relative overflow-hidden py-24 lg:py-32 text-center">
-    <div class="absolute inset-x-0 -top-40 h-[480px] pointer-events-none" style="background: radial-gradient(closest-side, rgba(6,182,212,.28), transparent 70%)"></div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="inline-flex items-center gap-2 border border-border-default bg-bg-secondary rounded-full px-4 py-1.5 text-sm font-semibold text-text-secondary">
-        <span class="w-2 h-2 rounded-full bg-primary-500"></span>
-        Engineering &amp; Product Studio
-      </span>
-      <h1 class="mt-6 text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-text-primary max-w-3xl mx-auto">
-        Sistem digital yang <span class="text-primary-400">siap bekerja</span>
-      </h1>
-      <p class="mt-6 text-lg text-text-secondary max-w-xl mx-auto leading-relaxed">{c.hero.description}</p>
-      <div class="mt-9 flex gap-3 justify-center flex-wrap">
-        <a href={c.primaryCta.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 text-white font-semibold px-7 py-3.5 hover:opacity-90 transition-opacity">{c.primaryCta.label}</a>
-        <a href={c.secondaryCta.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-border-default bg-bg-secondary text-text-primary font-semibold px-7 py-3.5 hover:opacity-90 transition-opacity">{c.secondaryCta.label}</a>
+<Layout title="Engineering & Product Studio" description={c.hero.description} locale="en">
+  <section class="relative overflow-hidden py-20 lg:py-24">
+    <div class="absolute inset-x-0 -top-48 h-[560px] pointer-events-none" style="background: radial-gradient(closest-side, rgba(6,182,212,.26), transparent 70%)"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="inline-flex items-center gap-2 border border-border-default bg-bg-secondary rounded-full px-4 py-1.5 text-sm font-semibold text-text-secondary">
+          <span class="w-2 h-2 rounded-full bg-primary-500"></span>
+          Engineering &amp; Product Studio
+        </span>
+        <h1 class="mt-6 text-5xl sm:text-6xl font-bold tracking-tight text-text-primary">
+          Digital systems <span class="text-primary-400">ready to work</span>
+        </h1>
+        <p class="mt-6 text-lg text-text-secondary max-w-lg leading-relaxed">{c.hero.description}</p>
+        <div class="mt-8 flex gap-3 flex-wrap">
+          <a href={c.primaryCta.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 text-white font-semibold px-7 py-3.5 hover:opacity-90 transition-opacity">{c.primaryCta.label}</a>
+          <a href="#services" class="inline-flex items-center rounded-full border border-border-default bg-bg-secondary text-text-primary font-semibold px-7 py-3.5 hover:opacity-90 transition-opacity">Explore Services</a>
+        </div>
+        <div class="mt-9 flex gap-5 flex-wrap text-sm text-text-secondary">
+          <span><strong class="text-text-primary">Web</strong> platforms</span>
+          <span><strong class="text-text-primary">Cloud</strong> &amp; DevOps</span>
+          <span><strong class="text-text-primary">AI</strong> automation</span>
+          <span><strong class="text-text-primary">IoT</strong> &amp; security</span>
+        </div>
+      </div>
+
+      <div class="rounded-3xl border border-border-default bg-bg-secondary p-5 shadow-2xl" aria-hidden="true">
+        <div class="flex items-center gap-2.5 pb-4 border-b border-border-default">
+          <span class="w-2.5 h-2.5 rounded-full bg-bg-tertiary"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-bg-tertiary"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-bg-tertiary"></span>
+          <span class="text-sm font-semibold text-text-secondary ml-1">Hospital System — Operations Dashboard</span>
+          <span class="ml-auto text-xs font-bold text-primary-400 border border-border-default rounded-full px-2.5 py-0.5">LIVE</span>
+        </div>
+        <div class="grid grid-cols-3 gap-3 my-4">
+          <div class="rounded-2xl border border-border-default bg-bg-primary p-4">
+            <small class="text-text-tertiary text-[11px] font-semibold uppercase tracking-wide">Patients Today</small>
+            <strong class="block text-2xl text-text-primary mt-0.5">486</strong>
+            <em class="not-italic text-primary-400 text-xs font-bold">+8.2%</em>
+          </div>
+          <div class="rounded-2xl border border-border-default bg-bg-primary p-4">
+            <small class="text-text-tertiary text-[11px] font-semibold uppercase tracking-wide">Beds Occupied</small>
+            <strong class="block text-2xl text-text-primary mt-0.5">78%</strong>
+            <em class="not-italic text-primary-400 text-xs font-bold">214 / 274</em>
+          </div>
+          <div class="rounded-2xl border border-border-default bg-bg-primary p-4">
+            <small class="text-text-tertiary text-[11px] font-semibold uppercase tracking-wide">Clinic Queue</small>
+            <strong class="block text-2xl text-text-primary mt-0.5">32</strong>
+            <em class="not-italic text-primary-400 text-xs font-bold">avg. 12 min</em>
+          </div>
+        </div>
+        <div class="flex items-end gap-2 h-28 rounded-2xl border border-border-default bg-bg-primary p-4">
+          {bars.map((h) => (
+            <i class="flex-1 rounded-t-md bg-gradient-to-t from-primary-600 to-primary-400" style={`height:${h}%`}></i>
+          ))}
+        </div>
+        <div class="grid gap-2.5 mt-3.5">
+          <div class="flex items-center gap-3 rounded-xl border border-border-default bg-bg-primary px-4 py-3 text-sm">
+            <span class="w-8 h-8 rounded-lg bg-primary-500/15 text-primary-400 grid place-items-center font-bold">+</span>
+            <div class="text-text-primary">Emergency — triage complete<small class="block text-text-tertiary text-xs">12 patients in the last hour</small></div>
+            <span class="ml-auto text-xs font-bold text-primary-400">Normal</span>
+          </div>
+          <div class="flex items-center gap-3 rounded-xl border border-border-default bg-bg-primary px-4 py-3 text-sm">
+            <span class="w-8 h-8 rounded-lg bg-primary-500/15 text-primary-400 grid place-items-center font-bold">✓</span>
+            <div class="text-text-primary">Insurance claims submitted<small class="block text-text-tertiary text-xs">Today's batch verified</small></div>
+            <span class="ml-auto text-xs font-bold text-primary-400">Done</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="services" class="py-16 lg:py-20">
+  <div class="border-y border-border-default bg-bg-secondary py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm font-semibold text-text-secondary">
+      <span>Corporate Portals</span>
+      <span>Clinical EMR</span>
+      <span>Cooperative ERP</span>
+      <span>Linux DevOps</span>
+      <span>MCP Tooling</span>
+    </div>
+  </div>
+
+  <section id="services" class="py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-xl mx-auto mb-10">
-        <p class="text-primary-400 font-bold tracking-widest text-xs uppercase">Layanan</p>
-        <h2 class="mt-2 text-3xl lg:text-4xl font-bold tracking-tight text-text-primary">Empat bidang, satu tim</h2>
+      <div class="max-w-2xl mb-10">
+        <p class="text-primary-400 font-bold tracking-widest text-xs uppercase">Services</p>
+        <h2 class="mt-2 text-3xl lg:text-4xl font-bold tracking-tight text-text-primary">One team for the whole system</h2>
+        <p class="mt-3 text-text-secondary">{c.capabilities}</p>
       </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {c.services.map((s, i) => (
-          <article class="rounded-2xl border border-border-default bg-bg-secondary p-6 hover:border-primary-500 transition-colors">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {services.map((s) => (
+          <article class="rounded-2xl border border-border-default bg-bg-secondary p-7 hover:border-primary-500 transition-colors">
             <span class="w-11 h-11 rounded-xl bg-primary-500/15 text-primary-400 grid place-items-center mb-4">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[i]} />
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={s.icon} />
             </span>
-            <h3 class="text-base font-semibold text-text-primary mb-1.5">{s.title}</h3>
-            <p class="text-text-secondary text-sm leading-relaxed">{s.description}</p>
+            <h3 class="text-lg font-semibold text-text-primary mb-1.5">{s.title}</h3>
+            <p class="text-text-secondary text-sm leading-relaxed">{s.desc}</p>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section id="capabilities" class="py-16 lg:py-20">
+  <section id="product" class="py-20 bg-bg-secondary border-y border-border-default">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="text-primary-400 font-bold tracking-widest text-xs uppercase">Flagship Work</p>
+        <h2 class="mt-2 text-3xl lg:text-4xl font-bold tracking-tight text-text-primary">Operational systems that grow with you</h2>
+        <p class="mt-3 text-text-secondary">Start with the core modules, then expand as needs grow — without replacing the system mid-way.</p>
+        <ul class="grid gap-3.5 mt-6">
+          <li class="flex gap-3 text-text-secondary"><span class="w-6 h-6 rounded-lg bg-primary-500/15 text-primary-400 grid place-items-center font-bold text-xs flex-none">✓</span><span><strong class="text-text-primary">Web-based</strong> — just a browser, no per-machine installation.</span></li>
+          <li class="flex gap-3 text-text-secondary"><span class="w-6 h-6 rounded-lg bg-primary-500/15 text-primary-400 grid place-items-center font-bold text-xs flex-none">✓</span><span><strong class="text-text-primary">Lightweight interface</strong> — fast to open, easy for new staff to learn.</span></li>
+          <li class="flex gap-3 text-text-secondary"><span class="w-6 h-6 rounded-lg bg-primary-500/15 text-primary-400 grid place-items-center font-bold text-xs flex-none">✓</span><span><strong class="text-text-primary">Full accompaniment</strong> — implementation, training, and ongoing support.</span></li>
+        </ul>
+      </div>
+      <div class="rounded-3xl border border-border-default bg-bg-primary p-5" aria-hidden="true">
+        <div class="flex items-center gap-2.5 pb-4 border-b border-border-default">
+          <span class="w-2.5 h-2.5 rounded-full bg-bg-tertiary"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-bg-tertiary"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-bg-tertiary"></span>
+          <span class="text-sm font-semibold text-text-secondary ml-1">Bed Availability</span>
+          <span class="ml-auto text-xs font-bold text-primary-400 border border-border-default rounded-full px-2.5 py-0.5">REAL-TIME</span>
+        </div>
+        <div class="grid gap-2.5 mt-4">
+          {beds.map((b) => (
+            <div class="flex items-center rounded-xl border border-border-default bg-bg-secondary px-4 py-3 text-sm">
+              <div class="text-text-primary">{b.name}<small class="block text-text-tertiary text-xs">{b.total}</small></div>
+              <span class="ml-auto text-xs font-bold text-primary-400">{b.avail}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities" class="py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-xl mx-auto mb-10">
-        <p class="text-primary-400 font-bold tracking-widest text-xs uppercase">Kerja Sama</p>
-        <h2 class="mt-2 text-3xl lg:text-4xl font-bold tracking-tight text-text-primary">Tiga cara memulai</h2>
+      <div class="max-w-2xl mb-10">
+        <p class="text-primary-400 font-bold tracking-widest text-xs uppercase">Engagement</p>
+        <h2 class="mt-2 text-3xl lg:text-4xl font-bold tracking-tight text-text-primary">Three ways to start</h2>
+        <p class="mt-3 text-text-secondary">Every system has a different scale. Cost is set after requirements are mapped — no rigid packages, no hidden fees.</p>
       </div>
       <div class="grid lg:grid-cols-3 gap-4">
-        {models.map((m, i) => (
-          <article class={`rounded-2xl border bg-bg-secondary p-7 ${i === 0 ? 'border-primary-500' : 'border-border-default'}`}>
+        {models.map((m) => (
+          <article class={`rounded-2xl border bg-bg-secondary p-7 ${m.featured ? 'border-primary-500' : 'border-border-default'}`}>
             <h3 class="text-lg font-semibold text-text-primary mb-1.5">{m.name}</h3>
-            <p class="text-text-secondary text-sm leading-relaxed">{m.desc}</p>
+            <p class="text-text-secondary text-sm leading-relaxed mb-6">{m.desc}</p>
+            <a href={c.primaryCta.href} target="_blank" rel="noopener noreferrer" class={`inline-flex w-full justify-center items-center rounded-full font-semibold px-6 py-3 hover:opacity-90 transition-opacity ${m.featured ? 'bg-gradient-to-r from-primary-500 to-secondary-500 text-white' : 'border border-border-default bg-bg-primary text-text-primary'}`}>Discuss Your Needs</a>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section id="faq" class="py-16 lg:py-20">
+  <section id="faq" class="py-20 bg-bg-secondary border-y border-border-default">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-xl mx-auto mb-10">
         <p class="text-primary-400 font-bold tracking-widest text-xs uppercase">FAQ</p>
-        <h2 class="mt-2 text-3xl lg:text-4xl font-bold tracking-tight text-text-primary">Pertanyaan umum</h2>
+        <h2 class="mt-2 text-3xl lg:text-4xl font-bold tracking-tight text-text-primary">Common questions</h2>
       </div>
       <div class="max-w-3xl mx-auto grid gap-3">
         {faqs.map((f) => (
-          <details class="rounded-2xl border border-border-default bg-bg-secondary px-6 py-5">
+          <details class="rounded-2xl border border-border-default bg-bg-primary px-6 py-5">
             <summary class="cursor-pointer font-semibold text-text-primary">{f.question}</summary>
             <p class="text-text-secondary text-sm leading-relaxed mt-3">{f.answer}</p>
           </details>
@@ -90,13 +201,13 @@ const models = [
     </div>
   </section>
 
-  <section id="contact" class="py-16 lg:py-20">
+  <section id="contact" class="py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="relative overflow-hidden rounded-3xl border border-border-default bg-bg-secondary p-10 lg:p-14 text-center">
-        <div class="absolute inset-x-0 -bottom-48 h-[320px] pointer-events-none" style="background: radial-gradient(closest-side, rgba(6,182,212,.28), transparent 70%)"></div>
-        <h2 class="relative text-3xl lg:text-4xl font-bold tracking-tight text-text-primary mb-3">Punya kebutuhan sistem?</h2>
+        <div class="absolute inset-x-0 -bottom-48 h-[320px] pointer-events-none" style="background: radial-gradient(closest-side, rgba(6,182,212,.26), transparent 70%)"></div>
+        <h2 class="relative text-3xl lg:text-4xl font-bold tracking-tight text-text-primary mb-3">Have a system to build?</h2>
         <p class="relative text-text-secondary max-w-md mx-auto mb-8">{c.contact}</p>
-        <a href={c.primaryCta.href} target="_blank" rel="noopener noreferrer" class="relative inline-flex items-center rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 text-white font-semibold px-7 py-3.5 hover:opacity-90 transition-opacity">Chat via WhatsApp</a>
+        <a href={c.primaryCta.href} target="_blank" rel="noopener noreferrer" class="relative inline-flex items-center rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 text-white font-semibold px-7 py-3.5 hover:opacity-90 transition-opacity">Chat on WhatsApp</a>
       </div>
     </div>
   </section>

@@ -168,12 +168,12 @@ export const company: CompanyConfig = {
   name: 'WANFORGE',
   tagline: 'Engineering & Product Studio',
   shortDescription:
-    'WANFORGE merancang produk web, aplikasi, infrastruktur, otomasi, dan sistem terintegrasi untuk kebutuhan operasional yang nyata.',
+    'WANFORGE builds web products, applications, infrastructure, automation, and integrated systems for real operational needs.',
   fullDescription:
-    'WANFORGE adalah studio rekayasa dan produk yang berfokus pada sistem web operasional (portal resmi perusahaan, SIMRS klinis, ERP koperasi), deployment server Linux & DevOps, serta ekosistem AI tools berupa MCP server dan alur kerja otomatis. Dari kebutuhan operasional hingga sistem yang dapat dijalankan tim.',
+    'WANFORGE is an engineering and product studio focused on operational web systems (corporate portals, clinical EMRs, cooperative ERPs), Linux server deployment & DevOps, and AI tooling ecosystems of MCP servers and automated workflows. From operational requirements to systems teams can run.',
   foundedYear: 2023,
-  mission: 'Dari kebutuhan operasional hingga sistem yang dapat dijalankan tim.',
-  vision: 'Sistem digital yang siap bekerja untuk kebutuhan operasional yang nyata.',
+  mission: 'From operational requirements to systems teams can run.',
+  vision: 'Digital systems ready to work for real operational needs.',
 } as const;
 
 /**
@@ -202,11 +202,11 @@ export const contact: ContactConfig = {
   address: {
     street: '',
     city: 'Trenggalek',
-    state: 'Jawa Timur',
+    state: 'East Java',
     zip: '',
     country: 'Indonesia',
   },
-  businessHours: 'Hubungi via WhatsApp untuk respons tercepat',
+  businessHours: 'Reach us on WhatsApp for the fastest response',
   liveChatHours: 'WhatsApp: +62 816-658-056',
 } as const;
 
@@ -214,12 +214,12 @@ export const contact: ContactConfig = {
  * Footer content configuration
  */
 export const footer: FooterConfig = {
-  newsletterHeadline: 'Tetap terhubung dengan WANFORGE',
+  newsletterHeadline: 'Stay connected with WANFORGE',
   newsletterDescription:
-    'Diskusikan kebutuhan sistem Anda langsung dengan tim WANFORGE melalui WhatsApp.',
-  newsletterPrivacy: 'Data Anda kami jaga kerahasiaannya.',
-  copyright: '© {year} WANFORGE. Seluruh hak cipta dilindungi.',
-  registrationNumber: 'Trenggalek, Jawa Timur, Indonesia',
+    'Discuss your system needs directly with the WANFORGE team on WhatsApp.',
+  newsletterPrivacy: 'Your data stays confidential.',
+  copyright: '© {year} WANFORGE. All rights reserved.',
+  registrationNumber: 'Trenggalek, East Java, Indonesia',
   statusPageUrl: '/status/',
   attributionText: 'Template created by MasuRii',
   attributionUrl: 'https://github.com/MasuRii',
@@ -239,16 +239,16 @@ export const seo: SEOConfig = {
   themeColor: '#0a0e13',
   defaultKeywords: [
     'WANFORGE',
-    'pengembangan web',
-    'aplikasi operasional',
-    'cloud dan DevOps',
-    'AI dan otomasi',
-    'integrasi sistem',
-    'IoT dan keamanan',
+    'web development',
+    'operational applications',
+    'cloud and DevOps',
+    'AI and automation',
+    'systems integration',
+    'IoT and security',
   ],
   author: company.name,
-  locale: 'id_ID',
-  language: 'id',
+  locale: 'en_US',
+  language: 'en',
 } as const;
 
 /**

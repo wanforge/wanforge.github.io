@@ -183,7 +183,7 @@ export function Footer({ className = '', showNewsletter = true, locale }: Footer
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12">
             <div className="md:col-span-2">
               <a
-                href={isId ? '/' : '/en/'}
+                href="/"
                 className="inline-flex items-center gap-2 text-text-primary hover:opacity-80 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 rounded-lg mb-4"
                 aria-label="WANFORGE - Home"
               >
@@ -210,17 +210,17 @@ export function Footer({ className = '', showNewsletter = true, locale }: Footer
               </h4>
               <ul className="space-y-3">
                 <li>
-                  <FooterLink href={isId ? '#services' : '/en/#services'}>
+                  <FooterLink href="/#services">
                     {content.nav[0]}
                   </FooterLink>
                 </li>
                 <li>
-                  <FooterLink href={isId ? '#capabilities' : '/en/#capabilities'}>
+                  <FooterLink href="/#capabilities">
                     {content.nav[1]}
                   </FooterLink>
                 </li>
                 <li>
-                  <FooterLink href={isId ? '#contact' : '/en/#contact'}>
+                  <FooterLink href="/#contact">
                     {content.nav[2]}
                   </FooterLink>
                 </li>
@@ -248,7 +248,7 @@ export function Footer({ className = '', showNewsletter = true, locale }: Footer
                   </FooterLink>
                 </li>
                 <li>
-                  <FooterLink href={isId ? '/contact' : '/en/contact'}>
+                  <FooterLink href="/#contact">
                     {isId ? 'Formulir Kontak' : 'Contact Form'}
                   </FooterLink>
                 </li>

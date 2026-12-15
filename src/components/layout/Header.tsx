@@ -71,7 +71,7 @@ export function Header({
 
   const isWanforge = locale !== undefined;
   const brandName = isWanforge ? 'WANFORGE' : company.name;
-  const brandHref = isWanforge ? (locale === 'en' ? '/en/' : '/') : resolveHref(ROUTES.HOME);
+  const brandHref = isWanforge ? '/' : resolveHref(ROUTES.HOME);
 
   const navItems = isWanforge
     ? locale === 'id'
@@ -81,9 +81,9 @@ export function Header({
           { label: siteContent.id.nav[2], href: '#contact' },
         ]
       : [
-          { label: siteContent.en.nav[0], href: '/en/#services' },
-          { label: siteContent.en.nav[1], href: '/en/#capabilities' },
-          { label: siteContent.en.nav[2], href: '/en/#contact' },
+          { label: siteContent.en.nav[0], href: '/#services' },
+          { label: siteContent.en.nav[1], href: '/#capabilities' },
+          { label: siteContent.en.nav[2], href: '/#contact' },
         ]
     : siteNavigation.main;
 
@@ -210,16 +210,6 @@ export function Header({
 
             {/* Right side actions */}
             <div className="flex items-center gap-2 lg:gap-4">
-              {/* Language Switcher */}
-              {isWanforge && (
-                <a
-                  href={locale === 'id' ? '/en/' : '/'}
-                  className="px-2.5 py-1 text-xs font-semibold rounded-lg border border-border-default hover:bg-bg-secondary text-text-secondary hover:text-text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
-                  aria-label={locale === 'id' ? 'Switch to English' : 'Beralih ke Bahasa Indonesia'}
-                >
-                  {locale === 'id' ? 'EN' : 'ID'}
-                </a>
-              )}
 
               {/* Theme Toggle - Desktop */}
               <ThemeToggle aria-label="Toggle theme" className="hidden sm:flex" />
