@@ -83,7 +83,7 @@ export const MetaTags: React.FC<MetaTagsProps> = ({
       <meta property="og:description" content={finalDescription} />
       <meta property="og:url" content={finalCanonical} />
       <meta property="og:image" content={finalOgImage} />
-      <meta property="og:locale" content={defaultSeo.locale} />
+      <meta property="og:locale" content={pathname.startsWith('/en') ? 'en_US' : defaultSeo.locale} />
 
       {/* Twitter Tags */}
       <meta name="twitter:card" content={finalTwitterCard} />

@@ -6,4 +6,4 @@ Disallow: /login/
 Disallow: /signup/
 
 # Link to sitemap
-Sitemap: https://masurii.github.io/ModernSaaS-LandingPage-Template/sitemap-index.xml
+Sitemap: https://wanforge.github.io/sitemap-index.xml
