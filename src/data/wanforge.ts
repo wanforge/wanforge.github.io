@@ -2,7 +2,7 @@ export type Locale = 'id' | 'en';
 
 export const siteContent = {
   id: {
-    nav: ['Layanan', 'Kapabilitas', 'Kontak'],
+    nav: ['Layanan', 'Kerja Sama', 'Kontak'],
     primaryCta: { label: 'Mulai diskusi', href: 'https://wa.me/62816658056' },
     secondaryCta: { label: 'GitHub', href: 'https://github.com/wanforge' },
     hero: {
@@ -35,7 +35,7 @@ export const siteContent = {
     footer: 'WANFORGE — Engineering & Product Studio.',
   },
   en: {
-    nav: ['Services', 'Capabilities', 'Contact'],
+    nav: ['Services', 'Engagement', 'Contact'],
     primaryCta: { label: 'Start a conversation', href: 'https://wa.me/62816658056' },
     secondaryCta: { label: 'GitHub', href: 'https://github.com/wanforge' },
     hero: {

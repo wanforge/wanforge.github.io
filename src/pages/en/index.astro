@@ -1,77 +1,103 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getAssetPath } from '../../config/paths';
-import {
-  Hero,
-  LogoCloudSection,
-  FeaturesOverview,
-  HowItWorks,
-  StatsSection,
-  IntegrationsSection,
-  PricingPreview,
-  FAQSection,
-  FinalCTA,
-} from '../../components/sections';
-import { wanforgeFaqs } from '../../data/wanforge';
+import { siteContent, wanforgeFaqs } from '../../data/wanforge';
+
+const c = siteContent.en;
+const faqs = wanforgeFaqs.en;
+const icons = [
+  '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+  '<path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.7 1.4A4 4 0 0 0 7 19z"/>',
+  '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+  '<path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/>',
+];
+const models = [
+  { name: 'New Project', desc: 'From architectural discovery to production deployment.' },
+  { name: 'Audit & Remediation', desc: 'Assessment and repair of systems already running.' },
+  { name: 'Operational Maintenance', desc: 'Long-term maintenance agreement (SLA) for production systems.' },
+];
 ---
 
-<Layout
-  title="Engineering & Product Studio"
-  description="WANFORGE builds web products, applications, infrastructure, automation, and integrated systems for real operational needs."
-  locale="en"
-  preloadImages={[
-    {
-      href: getAssetPath('images/dashboard-mockup.svg'),
-      fetchpriority: 'high',
-      as: 'image',
-      type: 'image/svg+xml',
-    },
-  ]}
->
-  {/* 1. Hero Section */}
-  <Hero client:load transition:persist locale="en" />
+<Layout title="Engineering & Product Studio" description={c.hero.description} locale="en">
+  <section class="relative overflow-hidden py-24 lg:py-32 text-center">
+    <div class="absolute inset-x-0 -top-40 h-[480px] pointer-events-none" style="background: radial-gradient(closest-side, rgba(6,182,212,.28), transparent 70%)"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="inline-flex items-center gap-2 border border-border-default bg-bg-secondary rounded-full px-4 py-1.5 text-sm font-semibold text-text-secondary">
+        <span class="w-2 h-2 rounded-full bg-primary-500"></span>
+        Engineering &amp; Product Studio
+      </span>
+      <h1 class="mt-6 text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-text-primary max-w-3xl mx-auto">
+        Digital systems <span class="text-primary-400">ready to work</span>
+      </h1>
+      <p class="mt-6 text-lg text-text-secondary max-w-xl mx-auto leading-relaxed">{c.hero.description}</p>
+      <div class="mt-9 flex gap-3 justify-center flex-wrap">
+        <a href={c.primaryCta.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 text-white font-semibold px-7 py-3.5 hover:opacity-90 transition-opacity">{c.primaryCta.label}</a>
+        <a href={c.secondaryCta.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-border-default bg-bg-secondary text-text-primary font-semibold px-7 py-3.5 hover:opacity-90 transition-opacity">{c.secondaryCta.label}</a>
+      </div>
+    </div>
+  </section>
 
-  {/* 2. Logo Cloud Section */}
-  <LogoCloudSection client:visible transition:persist title="Trusted Engineering Technologies" />
+  <section id="services" class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <p class="text-primary-400 font-bold tracking-widest text-xs uppercase">Services</p>
+        <h2 class="mt-2 text-3xl lg:text-4xl font-bold tracking-tight text-text-primary">Four fields, one team</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {c.services.map((s, i) => (
+          <article class="rounded-2xl border border-border-default bg-bg-secondary p-6 hover:border-primary-500 transition-colors">
+            <span class="w-11 h-11 rounded-xl bg-primary-500/15 text-primary-400 grid place-items-center mb-4">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[i]} />
+            </span>
+            <h3 class="text-base font-semibold text-text-primary mb-1.5">{s.title}</h3>
+            <p class="text-text-secondary text-sm leading-relaxed">{s.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 
-  {/* 3. Features Overview Section */}
-  <FeaturesOverview client:visible transition:persist locale="en" />
+  <section id="capabilities" class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <p class="text-primary-400 font-bold tracking-widest text-xs uppercase">Engagement</p>
+        <h2 class="mt-2 text-3xl lg:text-4xl font-bold tracking-tight text-text-primary">Three ways to start</h2>
+      </div>
+      <div class="grid lg:grid-cols-3 gap-4">
+        {models.map((m, i) => (
+          <article class={`rounded-2xl border bg-bg-secondary p-7 ${i === 0 ? 'border-primary-500' : 'border-border-default'}`}>
+            <h3 class="text-lg font-semibold text-text-primary mb-1.5">{m.name}</h3>
+            <p class="text-text-secondary text-sm leading-relaxed">{m.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 
-  {/* 4. How It Works Section */}
-  <HowItWorks client:visible transition:persist locale="en" />
+  <section id="faq" class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <p class="text-primary-400 font-bold tracking-widest text-xs uppercase">FAQ</p>
+        <h2 class="mt-2 text-3xl lg:text-4xl font-bold tracking-tight text-text-primary">Common questions</h2>
+      </div>
+      <div class="max-w-3xl mx-auto grid gap-3">
+        {faqs.map((f) => (
+          <details class="rounded-2xl border border-border-default bg-bg-secondary px-6 py-5">
+            <summary class="cursor-pointer font-semibold text-text-primary">{f.question}</summary>
+            <p class="text-text-secondary text-sm leading-relaxed mt-3">{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
 
-  {/* 5. Statistics Section */}
-  <StatsSection client:visible transition:persist locale="en" />
-
-  {/* 6. Integrations Section */}
-  <IntegrationsSection client:visible transition:persist locale="en" />
-
-
-  {/* 8. Pricing Preview Section */}
-  <PricingPreview
-    client:visible
-    transition:persist
-    heading="Engineering Collaboration Models"
-    subheading="Clear, transparent engagements tailored to your operational scale and technical specifications."
-    showToggle={false}
-  />
-
-  {/* 9. FAQ Section */}
-  <FAQSection
-    client:visible
-    transition:persist
-    heading="Frequently Asked Questions"
-    subheading="Key insights into WANFORGE engineering workflows, data confidentiality, and system operations."
-    faqs={wanforgeFaqs.en}
-  />
-
-  {/* 10. Final CTA Section */}
-  <FinalCTA
-    client:visible
-    transition:persist
-    title="Ready to Engineer Reliable Systems?"
-    description="Discuss your operational requirements. We engineer, automate, and deploy systems that work."
-    primaryButton={{ text: 'Start via WhatsApp', href: 'https://wa.me/62816658056' }}
-    secondaryButton={{ text: 'Explore WanForge GitHub', href: 'https://github.com/wanforge' }}
-  />
+  <section id="contact" class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative overflow-hidden rounded-3xl border border-border-default bg-bg-secondary p-10 lg:p-14 text-center">
+        <div class="absolute inset-x-0 -bottom-48 h-[320px] pointer-events-none" style="background: radial-gradient(closest-side, rgba(6,182,212,.28), transparent 70%)"></div>
+        <h2 class="relative text-3xl lg:text-4xl font-bold tracking-tight text-text-primary mb-3">Have a system to build?</h2>
+        <p class="relative text-text-secondary max-w-md mx-auto mb-8">{c.contact}</p>
+        <a href={c.primaryCta.href} target="_blank" rel="noopener noreferrer" class="relative inline-flex items-center rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 text-white font-semibold px-7 py-3.5 hover:opacity-90 transition-opacity">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
 </Layout>

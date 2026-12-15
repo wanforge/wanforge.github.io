@@ -1,71 +1,13 @@
----
-import Layout from '../layouts/Layout.astro';
-import { pageSEO } from '../config/site';
-import { siteContent } from '../data/wanforge';
-
-const seo = pageSEO.about;
-const c = siteContent.id;
----
-
-<Layout title={seo.title} description={seo.description}>
-  <section class="py-20 lg:py-28">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-primary-400 font-semibold tracking-widest text-sm uppercase mb-4">Tentang Kami</p>
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-text-primary max-w-3xl">
-        Studio rekayasa untuk <span class="text-primary-400">sistem yang siap bekerja</span>
-      </h1>
-      <p class="mt-6 text-lg text-text-secondary max-w-2xl leading-relaxed">{c.hero.description}</p>
-      <p class="mt-4 text-lg text-text-secondary max-w-2xl leading-relaxed">
-        Spesialisasi kami meliputi sistem web operasional — portal resmi perusahaan, SIMRS klinis,
-        dan ERP koperasi — deployment server Linux &amp; DevOps, serta ekosistem AI tools berupa
-        MCP server dan alur kerja otomatis.
-      </p>
-    </div>
-  </section>
-
-  <section class="py-16 lg:py-20 bg-bg-secondary border-y border-border-default">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-bold tracking-tight text-text-primary mb-10">Bidang Layanan</h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {c.services.map((s) => (
-          <article class="rounded-2xl border border-border-default bg-bg-primary p-6">
-            <h3 class="text-lg font-semibold text-text-primary mb-2">{s.title}</h3>
-            <p class="text-text-secondary text-sm leading-relaxed">{s.description}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="py-16 lg:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10">
-      <div>
-        <h2 class="text-2xl font-bold tracking-tight text-text-primary mb-3">Cara Kami Bekerja</h2>
-        <p class="text-text-secondary leading-relaxed">
-          {c.capabilities} Kami menangani proyek baru dari analisis arsitektur hingga deployment
-          produksi, audit &amp; perbaikan sistem yang sudah berjalan, serta pemeliharaan
-          operasional jangka panjang.
-        </p>
-      </div>
-      <div>
-        <h2 class="text-2xl font-bold tracking-tight text-text-primary mb-3">Keamanan &amp; Privasi</h2>
-        <p class="text-text-secondary leading-relaxed">
-          Seluruh sistem dirancang dengan prinsip least-privilege, perlindungan data terenkripsi,
-          validasi input yang ketat, serta standar kepatuhan regulasi institusi dan perusahaan.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="pb-20 lg:pb-28">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-3xl border border-border-default bg-bg-secondary p-10 lg:p-14 text-center">
-        <h2 class="text-3xl font-bold tracking-tight text-text-primary mb-3">Punya kebutuhan sistem?</h2>
-        <p class="text-text-secondary max-w-xl mx-auto mb-8">{c.contact}</p>
-        <a href={c.primaryCta.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 text-white font-semibold px-7 py-3.5 hover:opacity-90 transition-opacity">
-          {c.primaryCta.label}
-        </a>
-      </div>
-    </div>
-  </section>
-</Layout>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0; url=/" />
+    <link rel="canonical" href="https://wanforge.github.io/" />
+    <meta name="robots" content="noindex" />
+    <title>WANFORGE</title>
+  </head>
+  <body>
+    <p>Halaman dipindahkan ke <a href="/">beranda WANFORGE</a>.</p>
+  </body>
+</html>
