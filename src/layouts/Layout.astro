@@ -81,14 +81,14 @@ const finalCrumbs = crumbs || defaultCrumbs;
     <meta name="generator" content={Astro.generator} />
 
     <!-- Theme Color for Mobile Browsers -->
-    <meta name="theme-color" content="#0a0e13" />
+    <meta name="theme-color" content="#fdf3e7" />
     
 
     <!-- Google Fonts Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -125,7 +125,7 @@ const finalCrumbs = crumbs || defaultCrumbs;
     <BreadcrumbSchema crumbs={finalCrumbs} />
 
     <!-- Theme script to prevent flash of wrong theme -->
-    <script is:inline set:html={getThemeScript('dark')} />
+    <script is:inline set:html={getThemeScript('light')} />
 
     <!-- Theme persistence during Astro View Transitions -->
     <script>
@@ -218,7 +218,7 @@ const finalCrumbs = crumbs || defaultCrumbs;
       Skip to content
     </a>
 
-    {headerVariant === 'default' && <ClientHeader client:load transition:persist locale={locale} defaultTheme="dark" />}
+    {headerVariant === 'default' && <ClientHeader client:load transition:persist locale={locale} defaultTheme="light" />}
     {headerVariant === 'minimal' && <ClientMinimalHeader client:load transition:persist />}
 
     <main

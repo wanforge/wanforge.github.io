@@ -236,7 +236,7 @@ export const seo: SEOConfig = {
   defaultOgImage: '/images/og-default.jpg',
   twitterCardType: 'summary_large_image',
   twitterSite: '',
-  themeColor: '#0a0e13',
+  themeColor: '#fdf3e7',
   defaultKeywords: [
     'WANFORGE',
     'web development',

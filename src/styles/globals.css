@@ -707,8 +707,12 @@ section > div > div {
   }
 }
 
-/* Tema gelap sian: judul memakai Outfit */
+/* Tema clay: judul Fredoka, latar pastel lembut */
 h1, h2, h3, h4 {
-  font-family: 'Outfit', var(--font-family-sans);
-  letter-spacing: -0.01em;
+  font-family: 'Fredoka', var(--font-family-sans);
+  letter-spacing: 0;
+}
+body {
+  background: linear-gradient(160deg, #fdf3e7 0%, #fde8f0 55%, #e7f0fd 100%);
+  background-attachment: fixed;
 }

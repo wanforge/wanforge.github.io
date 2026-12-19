@@ -133,26 +133,26 @@
   --color-text: #0F172A;
 
   /* Background Colors */
-  --token-bg-primary: var(--primitive-color-gray-50);
-  --token-bg-secondary: var(--primitive-color-gray-100);
-  --token-bg-tertiary: var(--primitive-color-gray-200);
+  --token-bg-primary: #fdf6ee;
+  --token-bg-secondary: #ffffff;
+  --token-bg-tertiary: #fdeef4;
   --token-bg-elevated: #ffffff;
   --token-bg-overlay: rgba(0, 0, 0, 0.5);
   --token-bg-inverse: var(--primitive-color-gray-900);
 
   /* Text Colors */
-  --token-text-primary: var(--primitive-color-gray-900);
-  --token-text-secondary: var(--primitive-color-gray-800);
-  --token-text-tertiary: var(--primitive-color-gray-700);
-  --token-text-muted: var(--primitive-color-gray-600);
+  --token-text-primary: #3d3654;
+  --token-text-secondary: #554e73;
+  --token-text-tertiary: #6b648c;
+  --token-text-muted: #7a7396;
   --token-text-inverse: #ffffff;
   --token-text-link: var(--primitive-color-primary-600);
   --token-text-link-hover: var(--primitive-color-primary-700);
 
   /* Border Colors */
-  --token-border-default: var(--primitive-color-gray-200);
-  --token-border-strong: var(--primitive-color-gray-300);
-  --token-border-subtle: var(--primitive-color-gray-100);
+  --token-border-default: #f3e4d8;
+  --token-border-strong: #ecd9c8;
+  --token-border-subtle: #faf0e6;
   --token-border-inverse: var(--primitive-color-gray-700);
 
   /* Focus States */
@@ -251,7 +251,7 @@
 :root {
   /* Font Families */
   --font-family-sans:
-    'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
     Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
     'Noto Color Emoji';
   --font-family-mono:
@@ -308,11 +308,11 @@
   --radius-none: 0px;
   --radius-sm: 0.125rem; /* 2px */
   --radius-md: 0.25rem; /* 4px */
-  --radius-lg: 0.375rem; /* 6px */
-  --radius-xl: 0.5rem; /* 8px */
-  --radius-2xl: 0.75rem; /* 12px */
-  --radius-3xl: 1rem; /* 16px */
-  --radius-4xl: 1.5rem; /* 24px */
+  --radius-lg: 1rem; /* 6px */
+  --radius-xl: 1.25rem; /* 8px */
+  --radius-2xl: 1.75rem; /* 12px */
+  --radius-3xl: 2.25rem; /* 16px */
+  --radius-4xl: 2.75rem; /* 24px */
   --radius-full: 9999px;
 }
 
@@ -321,10 +321,10 @@
    ------------------------------------------ */
 :root {
   --shadow-none: none;
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-sm: 6px 8px 18px rgb(150 120 170 / 0.16), inset -4px -5px 10px rgb(170 150 200 / 0.14), inset 4px 5px 10px rgb(255 255 255 / 0.9);
+  --shadow-md: 10px 14px 30px rgb(150 120 170 / 0.20), inset -6px -8px 16px rgb(170 150 200 / 0.16), inset 6px 8px 16px rgb(255 255 255 / 0.9);
+  --shadow-lg: 14px 20px 42px rgb(150 120 170 / 0.24), inset -8px -10px 20px rgb(170 150 200 / 0.18), inset 8px 10px 20px rgb(255 255 255 / 0.9);
+  --shadow-xl: 18px 26px 56px rgb(150 120 170 / 0.28), inset -10px -12px 24px rgb(170 150 200 / 0.20), inset 10px 12px 24px rgb(255 255,255 / 0.9);
   --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
   --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
 
